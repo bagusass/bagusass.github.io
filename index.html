@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BagusASS | Systems & Automation Developer</title>
+    <meta name="description" content="Portfolio of BagusASS - Systems Architect, Automation Specialist, and Backend Developer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="grid-overlay"></div>
+    <div id="scroll-progress"></div>
+    <div id="custom-cursor"></div>
+    <div id="cursor-trail"></div>
+    <div class="noise-overlay"></div>
+
+    <div class="page-loader" id="page-loader">
+        <div class="loader-content">
+            <div class="loader-text">BASS<span>.</span></div>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+            <div class="loader-percent">0%</div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="container">
+            <a href="#hero" class="logo">BASS<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#live-projects">Live</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#github">Repos</a></li>
+                <li><a href="#contact" class="btn-primary">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero section">
+            <div class="hero-glow"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="status-badge reveal">
+                        <span class="pulse"></span>
+                        <span>Available for projects</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-line" data-text="SYSTEMS">SYSTEMS</span>
+                        <span class="title-line accent" data-text="ARCHITECT">ARCHITECT</span>
+                    </h1>
+                    <p class="hero-description reveal">
+                        Orchestrating the synergy between <span class="highlight">autonomous architectures</span> and mission-critical systems. 
+                        Expert in building high-performance Go services, decentralized protocols, and <span class="highlight">resilient networking ecosystems</span> 
+                        engineered for peak efficiency and uncompromising security.
+                    </p>
+                    <div class="hero-skills reveal">
+                        <span class="skills-label">Tech Stack</span>
+                        <div class="skills-track">
+                            <div class="skills-marquee">
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #3776AB"></span>Python</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #F7DF1E"></span>JavaScript</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #89E051"></span>Shell</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #339933"></span>Node.js</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #1572B6"></span>CSS</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #00ADD8"></span>Golang</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #E34F26"></span>HTML</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #3776AB"></span>Python</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #F7DF1E"></span>JavaScript</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #89E051"></span>Shell</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #339933"></span>Node.js</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #1572B6"></span>CSS</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #00ADD8"></span>Golang</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #E34F26"></span>HTML</span>
+                            </div>
+                        </div>
+                        <div class="skills-track" style="margin-top: 0.5rem">
+                            <div class="skills-marquee marquee-reverse">
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #E57000"></span>Proxmox</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #0078D4"></span>Hyper-V</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #2496ED"></span>Docker</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #FF9900"></span>AWS</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #0078D4"></span>Azure</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #E57000"></span>Proxmox</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #0078D4"></span>Hyper-V</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #2496ED"></span>Docker</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #FF9900"></span>AWS</span>
+                                <span class="skill-tag"><span class="skill-dot" style="--skill-color: #0078D4"></span>Azure</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-actions reveal">
+                        <a href="#live-projects" class="btn-outline">Explore Live Projects</a>
+                        <div class="hero-terminal">
+                            <span class="prompt">$</span> <span id="typing-text"></span><span class="cursor-blink">|</span>
+                        </div>
+                    </div>
+                    <div class="hero-stats reveal">
+                        <div class="stat">
+                            <span class="stat-number" data-target="3">0</span>
+                            <span class="stat-label">Deployments</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="6">0</span>
+                            <span class="stat-label">Open Source</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="99" data-suffix="%">0</span>
+                            <span class="stat-label">Uptime</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <section id="live-projects" class="live-projects section">
+            <div class="live-section-bg">
+                <div class="live-bg-orb orb-1"></div>
+                <div class="live-bg-orb orb-2"></div>
+            </div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag reveal">PRODUCTION</span>
+                    <h2 class="section-title reveal">LIVE<span class="blink">_</span>PROJECTS</h2>
+                    <p class="section-subtitle reveal">Production-ready systems optimized for extreme throughput. Strategically engineered for 100% architectural integrity.</p>
+                </div>
+
+                <div class="live-grid">
+                    <a href="http://notepro.link/" target="_blank" class="live-card featured tilt-card reveal" style="--card-accent: #00f0ff; --card-accent-2: #00ff88">
+                        <div class="card-spotlight"></div>
+                        <div class="live-card-glow"></div>
+                        <div class="live-card-scanline"></div>
+                        <div class="live-card-content">
+                            <div class="live-card-header">
+                                <div class="tag">SaaS</div>
+                                <div class="live-indicator">
+                                    <span class="live-dot"></span> LIVE
+                                </div>
+                            </div>
+                            <h3>NotePro</h3>
+                            <p>Your second brain for code and servers. A unified workspace with live SSH terminal, batch execution across multiple servers, syntax highlighting, and nested folder organization.</p>
+                            <div class="live-card-features">
+                                <span>SSH Terminal</span>
+                                <span>Batch Exec</span>
+                                <span>Snippets</span>
+                                <span>Real-time</span>
+                            </div>
+                            <div class="live-card-status">
+                                <div class="status-bar"><div class="status-bar-fill" style="--fill: 99%"></div></div>
+                                <div class="status-info"><span>Uptime</span><span>99.9%</span></div>
+                            </div>
+                            <div class="live-card-footer">
+                                <span class="live-url">notepro.link</span>
+                                <span class="arrow-link">Visit &#8594;</span>
+                            </div>
+                        </div>
+                        <div class="live-card-visual">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <span class="terminal-dot red"></span>
+                                    <span class="terminal-dot yellow"></span>
+                                    <span class="terminal-dot green"></span>
+                                    <span class="terminal-title">notepro &#8212; ssh-terminal</span>
+                                </div>
+                                <div class="terminal-body">
+                                    <div class="terminal-line tl-1"><span class="t-prompt">$</span> notepro exec --folder "Prod" uptime</div>
+                                    <div class="terminal-line tl-2 dim">&#8212; Executing on 3 servers &#8212;</div>
+                                    <div class="terminal-line tl-3"><span class="t-ok">&#10003;</span> web-01: up 45 days</div>
+                                    <div class="terminal-line tl-4"><span class="t-ok">&#10003;</span> web-02: up 32 days</div>
+                                    <div class="terminal-line tl-5"><span class="t-ok">&#10003;</span> api-01: up 28 days</div>
+                                    <div class="terminal-line tl-6 dim">&#8212; Done: 3/3 succeeded &#8212;</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://bistroxpay.com/cloud-vps" target="_blank" class="live-card tilt-card reveal" style="--card-accent: #7b61ff; --card-accent-2: #ff3d7f; transition-delay: 0.15s">
+                        <div class="card-spotlight"></div>
+                        <div class="live-card-glow"></div>
+                        <div class="live-card-content">
+                            <div class="live-card-header">
+                                <div class="tag">INFRASTRUCTURE</div>
+                                <div class="live-indicator">
+                                    <span class="live-dot"></span> LIVE
+                                </div>
+                            </div>
+                            <h3>BistroXPay Cloud VPS</h3>
+                            <p>Premium cloud VPS provider with AMD EPYC processors, NVMe SSD storage, 10 Gbps network, and 99.9% uptime guarantee. Instant deployment with full DDoS protection.</p>
+                            <div class="live-card-features">
+                                <span>AMD EPYC</span>
+                                <span>NVMe SSD</span>
+                                <span>10 Gbps</span>
+                                <span>DDoS Guard</span>
+                            </div>
+                            <div class="live-card-status">
+                                <div class="status-bar"><div class="status-bar-fill" style="--fill: 99%"></div></div>
+                                <div class="status-info"><span>Uptime</span><span>99.9%</span></div>
+                            </div>
+                            <div class="live-card-footer">
+                                <span class="live-url">bistroxpay.com</span>
+                                <span class="arrow-link">Visit &#8594;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="http://crypto.notepro.link/" target="_blank" class="live-card tilt-card reveal" style="--card-accent: #ff8c00; --card-accent-2: #ffd700; transition-delay: 0.3s">
+                        <div class="card-spotlight"></div>
+                        <div class="live-card-glow"></div>
+                        <div class="live-card-content">
+                            <div class="live-card-header">
+                                <div class="tag">FINTECH</div>
+                                <div class="live-indicator">
+                                    <span class="live-dot"></span> LIVE
+                                </div>
+                            </div>
+                            <h3>CryptoBoard</h3>
+                            <p>Crypto portfolio dashboard for tracking and managing your digital assets. Real-time data visualization with a clean, focused interface.</p>
+                            <div class="live-card-features">
+                                <span>Portfolio</span>
+                                <span>Real-time</span>
+                                <span>Dashboard</span>
+                            </div>
+                            <div class="live-card-status">
+                                <div class="status-bar"><div class="status-bar-fill" style="--fill: 98%"></div></div>
+                                <div class="status-info"><span>Uptime</span><span>98%</span></div>
+                            </div>
+                            <div class="live-card-footer">
+                                <span class="live-url">crypto.notepro.link</span>
+                                <span class="arrow-link">Visit &#8594;</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag reveal">OPEN SOURCE</span>
+                    <h2 class="section-title reveal">FEATURED<span class="blink">_</span>PROJS</h2>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card featured reveal">
+                        <div class="project-info">
+                            <div class="tag">NETWORKING</div>
+                            <h3>Elite Monitor / Multi SSH</h3>
+                            <p>A comprehensive networking suite for SSH management across multiple servers. Features high-speed connectivity and optimized performance for systems administration.</p>
+                            <div class="tech-stack"><span>Go</span><span>HTML/JS</span><span>SSH</span></div>
+                            <a href="https://github.com/bagusass/multissh.github.io" class="project-link">Source &#8594;</a>
+                        </div>
+                        <div class="project-visual">
+                            <div class="visual-placeholder">
+                                <div class="visual-mesh"></div>
+                                <span class="placeholder-label">NET_CORE_01</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card reveal">
+                        <div class="project-info">
+                            <div class="tag">BLOCKCHAIN</div>
+                            <h3>MonadBot Testnet</h3>
+                            <p>Automation tools for Monad blockchain testnet, focusing on transaction simulation and performance testing.</p>
+                            <div class="tech-stack"><span>JavaScript</span><span>Ethers.js</span></div>
+                            <a href="https://github.com/bagusass/monadbot-testnet" class="project-link">Source &#8594;</a>
+                        </div>
+                    </div>
+                    <div class="project-card reveal">
+                        <div class="project-info">
+                            <div class="tag">AUTOMATION</div>
+                            <h3>BistonChecker</h3>
+                            <p>High-performance proxy checker supporting HTTP, SOCKS4, SOCKS5. Optimized for multi-threaded processing.</p>
+                            <div class="tech-stack"><span>Python</span><span>Threading</span></div>
+                            <a href="https://github.com/bagusass/bistonchecker" class="project-link">Source &#8594;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="github" class="github-repos section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag reveal">GITHUB</span>
+                    <h2 class="section-title reveal">OTHER<span class="blink">_</span>REPOS</h2>
+                </div>
+                <div class="repos-list">
+                    <div class="repo-item reveal">
+                        <span class="repo-name">check-pnl-future</span>
+                        <span class="repo-desc">Binance future trading PNL checker per coin.</span>
+                        <span class="repo-lang">[Python]</span>
+                    </div>
+                    <div class="repo-item reveal">
+                        <span class="repo-name">server-multissh</span>
+                        <span class="repo-desc">Backend server for MultiSSH integration.</span>
+                        <span class="repo-lang">[Go]</span>
+                    </div>
+                    <div class="repo-item reveal">
+                        <span class="repo-name">GamesPix</span>
+                        <span class="repo-desc">Game metadata aggregator using external APIs.</span>
+                        <span class="repo-lang">[JS]</span>
+                    </div>
+                </div>
+                <div class="github-cta reveal">
+                    <a href="https://github.com/bagusass" target="_blank" class="cyber-btn">VIEW_GITHUB_PROFILE.EXE</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-bg-orb"></div>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand reveal">
+                    <h3 class="footer-logo">BASS<span>.</span></h3>
+                    <p>Engineering the infrastructure of tomorrow with architectural excellence and technical precision today.</p>
+                    <div class="footer-line-anim"></div>
+                </div>
+                <div class="footer-nav-col reveal" style="transition-delay: 0.1s">
+                    <h4 class="footer-col-title">Navigation</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#live-projects">Live Projects</a></li>
+                        <li><a href="#projects">Open Source</a></li>
+                        <li><a href="#github">Repos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact-col reveal" style="transition-delay: 0.2s">
+                    <h4 class="footer-col-title">Contact</h4>
+                    <div class="footer-contact-items">
+                        <a href="https://github.com/bagusass" target="_blank" class="footer-contact-row">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                            <span>github.com/bagusass</span>
+                        </a>
+                        <div class="footer-contact-row">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Malang, Indonesia (UTC+7)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom reveal" style="transition-delay: 0.3s">
+                <span>&copy; 2026 BAGUSASS</span>
+                <div class="footer-bottom-dots">
+                    <span class="footer-dot"></span>
+                    <span class="footer-dot"></span>
+                    <span class="footer-dot"></span>
+                </div>
+                <span>SHIPS_TO_PROD</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
